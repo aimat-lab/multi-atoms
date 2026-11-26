@@ -1,0 +1,6 @@
+engine,n_parallel,n_atoms,n_steps,timestep_fs,warmup_steps,wall_s,ns_per_day_per_replica,ns_per_day_aggregate,device,gpu_name,torch_version,git_commit,timestamp
+ase_multi,1,23,2000,0.5,200,14.7677,5.8506,5.8506,cuda,NVIDIA A100-SXM4-40GB,2.5.1,unknown,2026-11-26T10:40:01
+ase_multi,2,23,2000,0.5,200,17.682,4.8863,9.7726,cuda,NVIDIA A100-SXM4-40GB,2.5.1,unknown,2026-11-26T10:40:29
+ase_multi,4,23,2000,0.5,200,24.8147,3.4818,13.9272,cuda,NVIDIA A100-SXM4-40GB,2.5.1,unknown,2026-11-26T10:41:07
+ase_multi,8,23,2000,0.5,200,41.047,2.1049,16.8392,cuda,NVIDIA A100-SXM4-40GB,2.5.1,unknown,2026-11-26T10:42:09
+ase_multi,12,23,2000,0.5,200,60.1624,1.4361,17.2333,cuda,NVIDIA A100-SXM4-40GB,2.5.1,unknown,2026-11-26T10:43:45

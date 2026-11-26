@@ -1,0 +1,37 @@
+# Standalone pixi project for the mlcg side of the throughput benchmark.
+#
+# Kept separate from the repo's pixi.toml on purpose: mlcg needs Python 3.12
+# and torch 2.6 from the CUDA 12.4 wheel index (the bench env uses torch 2.5 /
+# CUDA 11.8), and the extra package indexes below would otherwise affect how
+# the main workspace resolves. Nothing here touches the main environments.
+#
+# Usage (from the repo root):
+#   pixi run --manifest-path benchmarks/throughput/mlcg/pixi.toml \
+#       python benchmarks/throughput/run_mlcg.py
+#
+# Needs Linux x86_64 with an NVIDIA driver that supports CUDA 12.4.
+
+[workspace]
+name = "multiatoms-bench-mlcg"
+channels = ["conda-forge"]
+platforms = ["linux-64"]
+version = "0.1.0"
+
+[dependencies]
+python = ">=3.12,<3.13"  # mlcg requires Python >= 3.12
+h5py = ">=3.15.1"
+pandas = ">=2.3.3"
+
+[pypi-options]
+extra-index-urls = ["https://download.pytorch.org/whl/cu124"]
+# Prebuilt torch-geometric companion wheels (torch-cluster etc.) for torch 2.6.
+find-links = [{ url = "https://data.pyg.org/whl/torch-2.6.0+cu124.html" }]
+# Consider all versions across PyPI and the PyTorch index, instead of pinning
+# each package to whichever index lists it first.
+index-strategy = "unsafe-best-match"
+
+[pypi-dependencies]
+# Pinned to the revision the benchmark was written and validated against.
+mlcg = { git = "https://github.com/ClementiGroup/mlcg.git", rev = "f5a0742366f048cc4e3ac5fe22000c4ce4147ce5" }
+torch = ">=2.6,<2.7"
+ase = ">=3.26.0,<4"

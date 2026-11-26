@@ -19,3 +19,6 @@ venv/
 # Editor
 .vscode/
 .idea/
+
+# Benchmark runs (the published reference data lives in data/reference/)
+benchmarks/throughput/results/

@@ -49,6 +49,8 @@ pytorch = { version = ">=2.5.1,<2.6", channel = "pytorch" }
 pytorch-cuda = { version = "11.8.*", channel = "pytorch" }
 cudatoolkit = { version = "11.8.*", channel = "conda-forge" }
 torch-geometric = "*"
+matplotlib-base = "*"  # plot.py
+scienceplots = "*"  # figure style used for docs/throughput_scaling.png
 
 [feature.bench.pypi-dependencies]
 torch_cluster = { url = "https://data.pyg.org/whl/torch-2.5.0%2Bcu118/torch_cluster-1.6.3%2Bpt25cu118-cp311-cp311-linux_x86_64.whl" }
