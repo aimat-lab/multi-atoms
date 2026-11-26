@@ -37,11 +37,10 @@ driven by a standard ASE integrator.
 > its full throughput. The curve flattens where the GPU saturates.
 
 > [!NOTE]
-> Measured on a JUWELS Booster node with one A100-SXM4-40GB and 12 cores of an
-> AMD EPYC 7402 per run. Each point is the mean of 4 repeats that ran side by
-> side on the same node, one GPU each, and the values above are the highest
-> points of these curves. Plain ASE stays at 17 ns/day even with all 48 cores
-> and 48 processes.
+> Measured on an HPC node with one A100-SXM4-40GB and 12 cores of an AMD EPYC
+> 7402 per run. Each point is the mean of 4 repeats that ran side by side on the
+> same node, one GPU each, and the values above are the highest points of these
+> curves. Plain ASE stays at 17 ns/day even with all 48 cores and 48 processes.
 
 ## How does that work?
 
