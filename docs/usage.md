@@ -134,7 +134,7 @@ CPU (every integrator steps), so the GPU sits idle a good fraction of the time.
 `PolyAtoms` reclaims it: it runs `workers` independent `MultiAtoms` simulations in
 separate processes that ship their force requests to one shared GPU server in the
 main process. While one worker integrates on the CPU, the GPU serves another's
-batch (267 → 423 ns/day, ~1.6×, on one A100 with `workers=2`).
+batch (240 → 468 ns/day, ~1.9×, on one A100 with `workers=2`).
 
 Note what is and is not overlapped. Workers send **positions**; the server does
 curation *and* the forward. So `PolyAtoms` overlaps a worker's integrator stepping

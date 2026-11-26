@@ -6,7 +6,7 @@ the integrators step, the GPU is idle -- measured at ~45% of wall-clock for a
 SchNet potential. ``PolyAtoms`` reclaims that idle time: it runs ``workers``
 independent ``MultiAtoms`` simulations in separate processes, each shipping its
 force requests to one central GPU server. While worker A integrates on the CPU,
-the GPU is busy with worker B's batch. Benchmarked at 267 -> 423 ns/day (~1.6x)
+the GPU is busy with worker B's batch. Benchmarked at 240 -> 468 ns/day (~1.9x)
 on one A100 with K=2.
 
 Scope of the overlap: workers ship **positions**, and the server runs curation

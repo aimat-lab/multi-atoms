@@ -19,20 +19,29 @@ idle for smaller systems. MultiAtoms bridges this gap: it gives access to the
 tools of the ASE library while also being fast.
 
 The figure below shows the speedup achieved by MultiAtoms. Throughput is
-measured on one A100 with a SchNet model, alanine dipeptide, no solvent. Raw ASE
-manages 8.3 ns/day. `MultiAtoms` takes that to 267 ns/day (32×), and `PolyAtoms`
-reaches ~423 ns/day (51×). The comparison is made to
+measured on one A100 with a SchNet model on a 23-atom Ala-Ala dipeptide, no
+solvent. Plain ASE manages 5.8 ns/day. Running more plain ASE simulations side
+by side tops out at 17 ns/day (3×), because they share the GPU without batching.
+`MultiAtoms` takes that to 240 ns/day (42×), and `PolyAtoms` with 2 workers
+reaches 468 ns/day (81×). The comparison is made to
 [mlcg](https://github.com/ClementiGroup/mlcg), which reimplements integrators
-such as Langevin in torch to be GPU-native. `PolyAtoms` stays within ~12% of it
-while every simulation stays a standard ASE object driven by a standard ASE
-integrator.
+such as Langevin in torch to be GPU-native. `PolyAtoms` reaches about three
+quarters of its 616 ns/day while every simulation stays a standard ASE object
+driven by a standard ASE integrator.
 
 ![MD throughput scaling on an A100](docs/throughput_scaling.png)
 
 > [!TIP]
 > The near-linear rise at the left of the log-log plot is the GPU running
-> under-occupied: while capacity is spare, each added replica buys close to its
-> full throughput. The curve flattens where the GPU saturates.
+> under-occupied: while capacity is spare, each added simulation buys close to
+> its full throughput. The curve flattens where the GPU saturates.
+
+> [!NOTE]
+> Measured on a JUWELS Booster node with one A100-SXM4-40GB and 12 cores of an
+> AMD EPYC 7402 per run. Each point is the mean of 4 repeats that ran side by
+> side on the same node, one GPU each, and the values above are the highest
+> points of these curves. Plain ASE stays at 17 ns/day even with all 48 cores
+> and 48 processes.
 
 ## How does that work?
 
