@@ -31,11 +31,6 @@ driven by a standard ASE integrator.
 
 ![MD throughput scaling on an A100](docs/throughput_scaling.png)
 
-> [!TIP]
-> The near-linear rise at the left of the log-log plot is the GPU running
-> under-occupied: while capacity is spare, each added simulation buys close to
-> its full throughput. The curve flattens where the GPU saturates.
-
 > [!NOTE]
 > Measured on an HPC node with one A100-SXM4-40GB and 12 cores of an AMD EPYC
 > 7402 per run. Each point is the mean of 4 repeats that ran side by side on the
@@ -132,6 +127,11 @@ pixi run format-check   # ruff format --check (what CI gates on)
 ```
 
 CI runs the same checks on every pull request.
+
+## Acknowledgments
+
+This work was supported by Helmholtz AI computing resources (HAICORE) of the Helmholtz
+Association's Initiative and Networking Fund through Helmholtz AI.
 
 ## License
 
